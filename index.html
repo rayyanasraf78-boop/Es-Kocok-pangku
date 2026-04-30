@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi UMKM - Es Kocok Bang Japar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981', // Hijau UMKM
+                        secondary: '#059669',
+                        accent: '#34D399'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0,0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-primary to-accent rounded-2xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-ice-cream text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                            UMKM REGISTRATION
+                        </h1>
+                        <p class="text-sm text-gray-600">Es Kocok Bang Japar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-2xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+        <!-- Hero Section -->
+        <div class="text-center mb-16 fade-in">
+            <div class="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-primary to-accent text-white font-semibold mb-6 shadow-xl hover-lift">
+                <i class="fas fa-store mr-2"></i>
+                Daftar Sekarang
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-4">
+                Lengkapi Data UMKM Anda
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                Isi form ini untuk mendaftarkan <strong>Es Kocok Bang Japar</strong> dan tampilkan usaha Anda ke publik!
+            </p>
+        </div>
+
+        <!-- Main Form Card -->
+        <div class="bg-white/70 backdrop-blur-xl shadow-2xl rounded-3xl p-8 md:p-12 fade-in hover-lift">
+            <form id="umkmForm" class="space-y-8">
+                <!-- Section 1: Identitas Dasar -->
+                <div class="border-l-4 border-primary pl-6 py-4 bg-gradient-to-r from-primary/5 to-accent/5 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 flex items-center">
+                        <i class="fas fa-id-card text-primary mr-3"></i>
+                        Identitas UMKM
+                    </h3>
+                    <p class="text-gray-600">Data dasar usaha Anda</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-store text-primary mr-2"></i>
+                            Nama UMKM
+                        </label>
+                        <input type="text" id="namaUmkm" value="Es Kocok Bang Japar" 
+                               class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md" 
+                               required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-user text-primary mr-2"></i>
+                            Nama Pemilik
+                        </label>
+                        <input type="text" id="namaPemilik" value="Rayyan Asraf" 
+                               class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md" 
+                               required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-map-marker-alt text-primary mr-2"></i>
+                        Alamat Lengkap
+                    </label>
+                    <input type="text" id="alamat" value="Jl.Dont go away Rt19/Rw28" 
+                           class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md" 
+                           required>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-phone text-primary mr-2"></i>
+                            No. HP / WhatsApp
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-whatsapp text-green-500 text-xl"></i>
+                            </div>
+                            <input type="tel" id="noHp" value="086221130210" 
+                                   class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md" 
+                                   required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-envelope text-primary mr-2"></i>
+                            Email (Opsional)
+                        </label>
+                        <input type="email" id="email" value="jakartaharuslebihpersija@gmail.com" 
+                               class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md">
+                    </div>
+                </div>
+
+                <!-- Section 2: Detail Usaha -->
+                <div class="border-l-4 border-accent pl-6 py-4 bg-gradient-to-r from-accent/5 to-primary/5 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 flex items-center">
+                        <i class="fas fa-chart-line text-accent mr-3"></i>
+                        Detail Usaha
+                    </h3>
+                    <p class="text-gray-600">Informasi operasional dan produk</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-align-left text-primary mr-2"></i>
+                        Deskripsi Usaha
+                    </label>
+                    <textarea id="deskripsi" rows="3" 
+                              class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md resize-vertical" 
+                              placeholder="Ceritakan tentang visi dan misi usaha Anda...">saya ingin toko ini menjadi lebih baik</textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-tags text-primary mr-2"></i>
+                            Kategori Usaha
+                        </label>
+                        <select id="kategori" 
+                                class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md">
+                            <option value="">Pilih Kategori</option>
+                            <option value="makanan-minuman">Makanan & Minuman</option>
+                            <option value="kuliner">Kuliner</option>
+                            <option value="minuman">Minuman</option>
+                            <option value="street-food">Street Food</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-clock text-primary mr-2"></i>
+                            Jam Operasional
+                        </label>
+                        <input type="text" id="jamOperasional" value="19.00-02.00" 
+                               class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md">
+                    </div>
+                </div>
+
+                <!-- Section 3: Produk -->
+                <div class="border-l-4 border-secondary pl-6 py-4 bg-gradient-to-r from-secondary/5 to-primary/5 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 flex items-center">
+                        <i class="fas fa-box-open text-secondary mr-3"></i>
+                        Daftar Produk
+                    </h3>
+                    <p class="text-gray-600 mb-4">Tampilkan produk unggulan Anda</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Harga
+                    </label>
+                    <input type="text" id="harga" value="MULAI DARI 15ribu-25ribu" 
+                           class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-list text-primary mr-2"></i>
+                        Deskripsi Singkat Produk
+                    </label>
+                    <textarea id="deskripsiSingkat" rows="2" 
+                              class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gradient-to-r from-gray-50 to-gray-100 shadow-sm hover:shadow-md resize-vertical">ES KOCOKAN BANG JAPAR ENAK TAUUUU.....</textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-8">
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-primary to-accent hover:from-primary hover:to-secondary text-white font-bold py-6 px-8 rounded-3xl text-xl shadow-2xl hover:shadow-3xl hover-lift transform transition-all duration-300 flex items-center justify-center space-x-3 group">
+                        <i class="fas fa-paper-plane group-hover:translate-x-1 transition-transform duration-300"></i>
+                        <span>Daftarkan UMKM Saya Sekarang</span>
+                        <i class="fas fa-check-circle group-hover:scale-110 transition-transform duration-300"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="mt-8 p-8 bg-green-50 border-2 border-green-200 rounded-3xl hidden fade-in">
+            <div class="text-center">
+                <div class="w-24 h-24 bg-green-100 rounded-3xl mx-auto mb-6 flex items-center justify-center">
+                    <i class="fas fa-check-circle text-4xl text-green-500"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-green-800 mb-4">Berhasil Terdaftar!</h3>
+                <p class="text-lg text-green-700 mb-6">Es Kocok Bang Japar telah berhasil didaftarkan. Tim akan menghubungi Anda dalam 24 jam.</p>
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <h4 class="font-bold text-green-800 mb-2">Kontak:</h4>
+                    <p class="text-green-700"><i class="fas fa-phone mr-2"></i> 086221130210</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission handler
+        document.getElementById('umkmForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span>Mengirim data...</span>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('umkmForm').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 2000);
+        });
+
+        // Input animations
+        document.querySelectorAll('input, textarea, select').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // Intersection Observer for fade-in
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+  </html>
